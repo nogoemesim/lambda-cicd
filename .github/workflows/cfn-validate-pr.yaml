@@ -1,0 +1,51 @@
+name: Validate Cloudformation on pull request 
+
+on:
+  pull_request:
+    paths:
+      - 'cloudformation/**'
+
+permissions:
+  pull-request: write
+  contents: read 
+
+jobs:
+  validate-cfn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS }}
+          aws-region: us-east-1
+
+
+      - name: validate cloudformation template 
+        run: |
+          aws cloudformation validate-template --template-body fileb://cloudformation/s3-bucket.yaml
+
+      - name: Deploy our stack
+        run: |
+          stack_name="pr-test-stack-${{github.event.pull_request.null}}"
+          aws cloudformation create-stack --stack-name
+
+      - name: comment on the PR 
+        uses: actions/github-script@v6
+        with: 
+          gothub-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            github.rest.issues.createComment({
+            issue_number: context.issue.number, 
+            owner:context.repo.owner,
+            repo: context.repo.repo,
+            body: 'cloudformation test stack deployed. Stack name: pr-test-stack-${{github.event.pull_request.number}}'
+            
+            
+            
+            })
+
+
+      
