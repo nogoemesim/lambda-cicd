@@ -19,7 +19,10 @@ Parameters:
       - key : Enviroment
         value: !Ref Enviroment
       - key: Enviroment
-    
+        value: GithubActionsTesting 
+        
+    #testing cloudformation CI workflow 
+
     Outputs: 
       BucketName: 
         Description: 'Name of created S3 Bucket'
