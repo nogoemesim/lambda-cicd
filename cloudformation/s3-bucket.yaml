@@ -18,6 +18,7 @@ Parameters:
       Tags:
       - key : Enviroment
         value: !Ref Enviroment
+      - key: Enviroment
     
     Outputs: 
       BucketName: 
