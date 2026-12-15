@@ -2,15 +2,17 @@ name: Validate Cloudformation on pull request
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     paths:
       - 'cloudformation/**'
 
 permissions:
-  pull-request: write
+  pull-requests: write
   contents: read 
 
 jobs:
   validate-cfn:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
@@ -29,8 +31,10 @@ jobs:
 
       - name: Deploy our stack
         run: |
-          stack_name="pr-test-stack-${{github.event.pull_request.null}}"
-          aws cloudformation create-stack --stack-name
+          stack_name="pr-test-stack-${{github.event.pull_request.number}}"
+          aws cloudformation deploy \
+          --stack-name "$stack_name" \
+          --template-file cloudformation/s3-bucket.yaml
 
       - name: comment on the PR 
         uses: actions/github-script@v6
@@ -46,6 +50,26 @@ jobs:
             
             
             })
+
+  cleanup-on-merge:
+    runs-on: ubuntu-latest 
+    if: github.event.pull_request.merged == true 
+    steps: 
+      - name: configure 
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID}}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS}}
+          aws-region: us-east-1 
+
+      - name: Delete Test Stack 
+        run: | 
+          stack_name= "pr-test-stack${{ gothub.event.pull_request.number}}"
+          aws cloudformation delete-stack --stack-name "$stack_name"
+
+
+
+
 
 
       
