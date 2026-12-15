@@ -8,7 +8,7 @@ Parameters:
     AllowedValues:
       - test
       - staging
-      -production
+      - production
 
   Resources:
     MyS3Bucket:
@@ -16,9 +16,9 @@ Parameters:
       Properties:
         BucketName: !Sub ' ${AWS::StackName}-${Enviroment}-bucket'
       Tags:
-      - key : Enviroment
-        value: !Ref Enviroment
-      - key: Enviroment
+      - key : Environment
+        value: !Ref Environment
+      - key: purpose 
         value: GithubActionsTesting 
         
     #testing cloudformation CI workflow 
