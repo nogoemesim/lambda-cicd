@@ -64,7 +64,7 @@ jobs:
 
       - name: Delete Test Stack 
         run: | 
-          stack_name= "pr-test-stack${{ gothub.event.pull_request.number}}"
+          stack_name= "pr-test-stack${{ github.event.pull_request.number}}"
           aws cloudformation delete-stack --stack-name "$stack_name"
 
 
