@@ -2,7 +2,7 @@ AWSTemplateFormatVersion: ' 2010-09-09'
 Description: "s3 bucket for our CICD PR"
 
 Parameters:
-  enviroment:
+  Environment:
     Type: string
     Default: test
     AllowedValues:
@@ -14,12 +14,12 @@ Parameters:
     MyS3Bucket:
       Type: 'AWS::S3::Bucket'
       Properties:
-        BucketName: !Sub ' ${AWS::StackName}-${Enviroment}-bucket'
+        BucketName: !Sub '${AWS::StackName}-${Environment}-bucket'
       Tags:
-      - key : Environment
-        value: !Ref Environment
-      - key: purpose 
-        value: GithubActionsTesting 
+      - Key: Environment
+        Value: !Ref Environment
+      - Key: Purpose 
+        Value: GithubActionsTesting 
         
     #testing cloudformation CI workflow 
 
