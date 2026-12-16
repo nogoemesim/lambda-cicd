@@ -21,10 +21,10 @@ Resources:
           - Key: Purpose 
             Value: GithubActionsTesting 
           
-    #testing cloudformation CI workflow 
 
 Outputs: 
   BucketName: 
     Description: 'Name of created S3 Bucket'
     Value: !Ref MyS3Bucket
 
+#testing automated stack cleanup 
