@@ -1,26 +1,30 @@
-AWSTemplateFormatVersion: ' 2010-09-09'
+AWSTemplateFormatVersion: '2010-09-09'
 Description: "s3 bucket for our CICD PR"
 
 Parameters:
-  enviroment:
-    Type: string
+  Environment:
+    Type: String
     Default: test
     AllowedValues:
       - test
       - staging
-      -production
+      - production
 
-  Resources:
-    MyS3Bucket:
-      Type: 'AWS::S3::Bucket'
-      Properties:
-        BucketName: !Sub ' ${AWS::StackName}-${Enviroment}-bucket'
-      Tags:
-      - key : Enviroment
-        value: !Ref Enviroment
-    
-    Outputs: 
-      BucketName: 
-        Description: 'Name of created S3 Bucket'
-        Value: !Ref MyS3Bucket
+Resources:
+  MyS3Bucket:
+    Type: 'AWS::S3::Bucket'
+    Properties:
+        BucketName: !Sub '${AWS::StackName}-${AWS::AccountId}-${Environment}-bucket'
+        Tags:
+          - Key: Environment
+            Value: !Ref Environment
+          - Key: Purpose 
+            Value: GithubActionsTesting 
+          
+    #testing cloudformation CI workflow 
+
+Outputs: 
+  BucketName: 
+    Description: 'Name of created S3 Bucket'
+    Value: !Ref MyS3Bucket
 
